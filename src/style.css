@@ -109,3 +109,51 @@ html,body,#app{min-height:0}
 .game-ui .steer-card{padding:6px 8px}.steer-pad{margin:4px 0 3px;grid-template-columns:repeat(3,36px)}.steer-btn{width:36px;height:26px}
 .toast{top:40%}
 }
+
+/* Improvement pass: pause flow, next-key cue, contrast, and a clearer mobile flight view. */
+html,body,#app{min-height:100dvh;min-height:100svh}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-button[aria-pressed="false"]{opacity:.72}
+.mini-keys{padding:6px 8px;background:rgba(4,20,33,.72);border:1px solid rgba(226,244,237,.22);border-radius:6px}
+.next-key-banner{display:flex;align-items:center;gap:10px;margin-top:12px}
+.next-key-label{font:8px var(--mono);letter-spacing:.16em;color:#d5e6df}
+.next-key-cap{min-width:36px;height:36px;font:700 18px var(--mono);color:#092822;background:var(--mint);border-color:#c2ffe6;box-shadow:0 0 18px #89ffd08c}
+.next-key-action{font:11px var(--mono);letter-spacing:.14em;color:var(--mint)}
+.flight-readout>div{min-width:68px}
+.keyboard-card.fading{opacity:.52}
+.keyboard-card.fading:hover,.keyboard-card.fading:focus-within{opacity:1}
+.key-row .key-btn.cue{outline:2px solid #d8ffe9;outline-offset:1px}
+.toast{pointer-events:none}
+.pause-overlay{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:24px;background:rgba(4,14,24,.62);backdrop-filter:blur(10px)}
+.pause-overlay.hidden{display:none!important}
+.pause-card{width:min(460px,100%);padding:28px 26px;background:linear-gradient(140deg,rgba(5,22,35,.94),rgba(5,22,35,.82));border:1px solid #e6fff033;border-radius:6px;box-shadow:0 24px 70px #020910aa}
+.pause-card h2{font-size:clamp(32px,5vw,48px);margin:8px 0 0}
+.pause-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pause-hint{margin:16px 0 0;font:10px var(--mono);letter-spacing:.12em;color:#d5e4de}
+.webgl-fallback{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;margin:0;padding:10px 14px;background:#071a2ce6;border:1px solid #deeee523;color:#f2f3e8;font-size:12px}
+.no-webgl #flight-canvas{opacity:.2}
+@media(max-width:760px){
+  .home-bottom{position:relative;z-index:2}
+  .next-key-banner{margin-top:8px}
+  .next-key-cap{min-width:30px;height:30px;font-size:15px}
+  .mission-subtitle{display:block}
+  .game-ui{grid-template-rows:auto auto minmax(168px,1fr) auto;gap:6px;padding:64px 10px 44px}
+  .game-ui .mission-card{padding:8px 10px}
+  .steps .step:nth-child(2){display:none}
+  .flight-tip{display:none}
+  .game-ui .flight-readout,.game-ui .steer-card{background:linear-gradient(140deg,rgba(5,22,35,.78),rgba(5,22,35,.52))}
+  .keyboard-card{background:linear-gradient(140deg,rgba(5,22,35,.8),rgba(5,22,35,.58))}
+  .pause-card{padding:20px 16px}
+  .pause-actions{flex-direction:column}
+  .pause-actions .primary-button,.pause-actions .secondary-button{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .primary-button::after{display:none}
+  .keyboard-card,.key-btn,.steer-btn{transition:none}
+}
+.pause-actions .secondary-button{min-height:48px;padding:0 16px;white-space:nowrap}
+.pause-actions .primary-button{min-width:160px}
+@media(min-width:761px){
+  .pause-actions{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .pause-actions .primary-button{grid-column:1/-1}
+}
